@@ -1,0 +1,137 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carta Secreta by myeya</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #fce4ec;
+      overflow-y: auto;
+    }
+    .screen {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+    .active {
+      display: flex;
+    }
+    #notepadScreen.active {
+      height: auto;
+      min-height: 100vh;
+      align-items: flex-start;
+      padding: 40px 0;
+      box-sizing: border-box;
+    }
+    .password-screen {
+      flex-direction: column;
+    }
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 60px);
+      gap: 10px;
+      margin-top: 20px;
+      justify-content: center;
+    }
+    .key {
+      background-color: #f8bbd0;
+      border: none;
+      border-radius: 10px;
+      font-size: 20px;
+      padding: 15px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .key:hover {
+      background-color: #f48fb1;
+    }
+    .input-display {
+      font-size: 24px;
+      margin-top: 20px;
+      letter-spacing: 8px;
+    }
+    .notepad {
+      background-color: #fff0f6;
+      border: 3px solid #f8bbd0;
+      padding: 20px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 500px;
+      text-align: left;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      line-height: 1.6;
+    }
+    .notepad h3 {
+      margin-top: 0;
+    }
+  </style>
+</head>
+<body>
+<div id="passwordScreen" class="screen password-screen active">
+  <h2>🔒 Ingresa la contraseña Culona🫦</h2>
+  <div class="input-display" id="inputDisplay">••••</div>
+  <div class="keypad">
+    <button class="key" onclick="enterDigit('1')">1</button>
+    <button class="key" onclick="enterDigit('2')">2</button>
+    <button class="key" onclick="enterDigit('3')">3</button>
+    <button class="key" onclick="enterDigit('4')">4</button>
+    <button class="key" onclick="enterDigit('5')">5</button>
+    <button class="key" onclick="enterDigit('6')">6</button>
+    <button class="key" onclick="enterDigit('7')">7</button>
+    <button class="key" onclick="enterDigit('9')">9</button>
+    <button class="key" onclick="enterDigit('8')">8</button>
+    <div></div>
+    <button class="key" onclick="enterDigit('0')">0</button>
+    <div></div>
+  </div>
+</div>
+<div id="notepadScreen" class="screen">
+  <div class="notepad">
+    <h3>📅 03 Diciembre 2026 </h3>
+    <h4>💌 Mi Querida Isabella </h4>
+    <p>
+      Dicen que si amas algo lo dejes ir, y si vuelve siempre fue tuyo pero yo no quiero soltarte, me da miedo  que en el regreso alguien te rapte, me da miedo que se te cansen las alas o que olvides el camino a casa. Por eso como yo nunca he sido de apostar, apostar sería soltarte y yo no quiero apostarte.
+    </p>
+    <p>
+      Pensaba que ocupaba demasiadas cosas para ser feliz. No tenia idea, no eres mala novia, no eres mala amiga, no tienes que demostrarle nada a nadie, porque Ojalá pudieras verte con mis ojos y entender lo perfecta que eres. Porque este mundo es mucho más bonito gracias a ti, a tu amor, tu cariño y esa forma tan especial que tienes de hacer feliz a cualquiera con tu tiempo. Eres la mujer más inteligente, buena, fuerte y capaz que conozco. Porque incluso cuando las cosas se ponen difíciles, nunca te rindes y siempre encuentras fuerzas para seguir adelante. No puedo estar más orgulloso de la mujer que eres.
+Nunca dudes de ti, porque yo jamás lo haré. Estaré a tu lado en cada etapa, te apoyare en cada caída, y celebraré cada logro, como con tu medalla anterior, para seguro verte cumplir todos tus sueños. Jamás olvides lo increíble que eres.
+Lo eres todo, para mí, y para todos.
+    </p>
+    <p>
+      Y sé que no va a ser fácil. Va a ser muy difícil. Y vamos a tener que aprender todos los dias, pero quiero hacerlo por qué te quiero.
+Te quiero toda vida, para siempre tú y yo,todos los días. Estoy dispuesto a esperar a que sanes y que poco a poco me conozcas y vuelvas a confiar de una forma e inocente, aun así me tome la vida, tu tienes la decision Isabella, puedo decir que te amo y aun así con todo lo que eres te quiero, gracias por todo lo que hiciste por mi y por lo que hemos pasado, contigo hasta gastar el ultimo aliento juntos.
+    </p>
+    <p>
+      Te amo profundamente. ♡
+    </p>
+  </div>
+</div>
+<script>
+  const correctPassword = '1617';
+  let input = '';
+  function enterDigit(digit) {
+    if (input.length < 4) {
+      input += digit;
+    }
+    const display = document.getElementById('inputDisplay');
+    display.textContent = input.padEnd(4, '•');
+    if (input.length === 4) {
+      if (input === correctPassword) {
+        document.getElementById('passwordScreen').classList.remove('active');
+        document.getElementById('notepadScreen').classList.add('active');
+      } else {
+        alert('Contraseña incorrecta, intenta de nuevo');
+        input = '';
+        display.textContent = '••••';
+      }
+    }
+  }
+</script>
+</body>
+</html>
